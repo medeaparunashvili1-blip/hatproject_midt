@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">RAW ETC</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+</html>
+    <section class="products">
+        <h2>All Products</h2>
+        <div class="sort-bar">
+            <label for="sort">Sort by:</label>
+            <select id="sort">
+                <option value="default">Default</option>
+                <option value="low-high">Price (Low → High)</option>
+                <option value="high-low">Price (High → Low)</option>
+                <option value="name">Name (A → Z)</option>
+            </select>
+        </div>
+
+        <div class="card-container" id="productList">
+            <div class="card"><img src="https://www.classic-rides.co.uk/cdn/shop/files/ClassicRidesClassicCapblackside.jpg?v=1730303598&width=1946"><h3>Classic Black Cap</h3><p>$25.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Classic Black Cap" data-price="25"><img src="https://www.hopkicks.pk/image/cache/catalog/2023/AUGUST%2023/DORAL%20CAPS/191/2-1100x1100.jpg"><h3>Classic Black Cap</h3><p>$25.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="White Street Cap" data-price="20"><img src="https://i5.walmartimages.com/seo/47-MLB-New-York-Yankees-Baseball-Cap-White-One-Size_2cba527e-de90-4b3f-ba96-36ad9f2fc496.a178d46346f45c579f66ca9eb3c0cbc7.jpeg"><h3>White Street Cap</h3><p>$20.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Urban Snapback" data-price="30"><img src="https://urbanhelmetsusa.com/cdn/shop/products/298245-3.webp?v=1673475013&width=1445"><h3>Urban Snapback</h3><p>$30.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Denim Cap" data-price="28"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNEEWxuoyIARsKkolqywK5d3aPX-wffRaMqw&s"><h3>Denim Cap</h3><p>$28.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Gray Minimal Cap" data-price="18"><img src="https://image.hm.com/assets/hm/6e/d7/6ed70385c7a4a09358a9dbaef0eb5212a983770b.jpg?imwidth=2160"><h3>Gray Minimal Cap</h3><p>$18.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Vintage Logo Cap" data-price="35"><img src="https://ihgear.com/cdn/shop/products/international-harvester-vintage-logo-hat_42285ec8-1b68-4c93-9a1d-8a1cf3f84b0d_1600x.jpg?v=1754547267"><h3>Vintage Logo Cap</h3><p>$35.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Sports Mesh Cap" data-price="22"><img src="https://m.media-amazon.com/images/I/71KLKHTYZ+L._AC_UY1000_.jpg"><h3>Sports Mesh Cap</h3><p>$22.00</p><a href="product.html" class="btn">View Details</a></div>
+            <div class="card" data-name="Premium Trucker Cap" data-price="32"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1LlkNzU-2wVAixKEeOk9UcstSCnoRLB2xag&s"><h3>Premium Trucker Cap</h3><p>$32.00</p><a href="product.html" class="btn">View Details</a></div>
+        </div>
+    </section>
+
+    <script>
+        const sortSelect = document.getElementById('sort');
+        const productList = document.getElementById('productList');
+
+        sortSelect.addEventListener('change', () => {
+            const products = Array.from(productList.children);
+            const sortType = sortSelect.value;
+
+            let sorted = [...products];
+            if (sortType === 'low-high') {
+                sorted.sort((a, b) => a.dataset.price - b.dataset.price);
+            } else if (sortType === 'high-low') {
+                sorted.sort((a, b) => b.dataset.price - a.dataset.price);
+            } else if (sortType === 'name') {
+                sorted.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+            }
+
+            productList.innerHTML = '';
+            sorted.forEach(card => productList.appendChild(card));
+        });
+    </script>
+</body>
+</html>
